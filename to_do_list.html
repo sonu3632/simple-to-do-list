@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>to-do-list</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 40px 20px;
+    }
+
+    .todo-container {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+      padding: 30px;
+      width: 100%;
+      max-width: 900px;
+      color: #fff;
+      position: relative;
+    }
+
+    .todo-header {
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    .todo-header h2 {
+      font-size: 2.5rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: lowercase;
+    }
+
+    .quote {
+      text-align: center;
+      font-size: 1rem;
+      font-style: italic;
+      margin: 10px auto 20px;
+      color: #fefefe;
+    }
+
+    .todo-illustration {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      width: 100px;
+      opacity: 0.1;
+    }
+
+    .todo-form {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin-bottom: 25px;
+    }
+
+    .todo-form input,
+    .todo-form select,
+    .todo-form button {
+      padding: 12px;
+      border-radius: 10px;
+      border: none;
+      font-size: 1rem;
+    }
+
+    .todo-form input[type="text"],
+    .todo-form input[type="datetime-local"] {
+      flex: 1 1 200px;
+      min-width: 180px;
+    }
+
+    .todo-form select {
+      flex: 1 1 120px;
+      background-color: #fff;
+      color: #333;
+    }
+
+    .todo-form button {
+      background-color: #34d399;
+      color: white;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .todo-form button:hover {
+      background-color: #059669;
+    }
+
+    hr {
+      border: 1px solid rgba(255,255,255,0.2);
+      margin: 20px 0;
+    }
+    .todo-header h2 {
+  text-transform: uppercase;
+    }
+
+
+    ul {
+      list-style: none;
+      padding: 0;
+      max-height: 400px;
+      overflow-y: auto;
+    }
+
+    li {
+      background-color: rgba(255, 255, 255, 0.15);
+      padding: 20px;
+      border-radius: 15px;
+      margin-bottom: 15px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      border-left: 8px solid #ccc;
+      transition: 0.3s;
+      flex-wrap: wrap;
+    }
+
+    .priority-high { border-left-color: #ef4444; }
+    .priority-medium { border-left-color: #fbbf24; }
+    .priority-low { border-left-color: #10b981; }
+
+    .task-content {
+      flex: 1;
+      margin-right: 15px;
+    }
+
+    .task-title {
+      font-weight: 600;
+      font-size: 1.1rem;
+      margin-bottom: 5px;
+    }
+
+    .task-title.done {
+      text-decoration: line-through;
+      color: #d1d5db;
+    }
+
+    .task-date {
+      font-size: 0.9rem;
+      color: #e5e7eb;
+    }
+
+    .task-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .task-actions button {
+      border: none;
+      color: white;
+      padding: 8px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: 0.3s;
+    }
+
+    .btn-complete { background-color: #22c55e; }
+    .btn-edit { background-color: #3b82f6; }
+    .btn-delete { background-color: #ef4444; }
+
+    .btn-complete:hover { background-color: #15803d; }
+    .btn-edit:hover { background-color: #1d4ed8; }
+    .btn-delete:hover { background-color: #b91c1c; }
+
+    .empty-state {
+      text-align: center;
+      margin-top: 40px;
+      color: #f3f4f6;
+    }
+
+    .empty-state img {
+      max-width: 150px;
+      margin-bottom: 15px;
+      opacity: 0.8;
+    }
+
+    @media (max-width: 600px) {
+      .todo-form {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .task-actions {
+        flex-direction: row;
+        justify-content: flex-end;
+        flex-wrap: wrap;
+      }
+
+      .todo-illustration {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="todo-container">
+    <img class="todo-illustration" src="https://www.svgrepo.com/show/375821/list.svg" alt="Illustration">
+
+    <div class="todo-header">
+      <h2>To-Do-List</h2>
+    </div>
+    <p class="quote">“The secret of getting ahead is getting started.” – Mark Twain</p>
+
+    <div class="todo-form">
+      <input type="text" id="taskInput" placeholder="Enter task title">
+      <input type="datetime-local" id="taskDate">
+      <select id="taskPriority">
+        <option value="low">Low Priority</option>
+        <option value="medium">Medium Priority</option>
+        <option value="high">High Priority</option>
+      </select>
+      <button onclick="addTask()">Add Task</button>
+    </div>
+
+    <hr />
+
+    <ul id="taskList"></ul>
+    <div class="empty-state" id="emptyMessage">
+      <img src="https://cdn-icons-png.flaticon.com/512/4076/4076549.png" alt="No tasks">
+      <p>No tasks yet. Add something productive! 🚀</p>
+    </div>
+  </div>
+
+  <script>
+    function addTask() {
+      const title = document.getElementById('taskInput').value.trim();
+      const date = document.getElementById('taskDate').value;
+      const priority = document.getElementById('taskPriority').value;
+
+      if (!title || !date) {
+        alert("Please enter both task and date.");
+        return;
+      }
+
+      const taskList = document.getElementById('taskList');
+      const emptyMsg = document.getElementById('emptyMessage');
+      emptyMsg.style.display = 'none';
+
+      const li = document.createElement('li');
+      li.classList.add(`priority-${priority}`);
+
+      const contentDiv = document.createElement('div');
+      contentDiv.className = 'task-content';
+
+      const taskTitle = document.createElement('div');
+      taskTitle.className = 'task-title';
+      taskTitle.textContent = title;
+
+      const taskDateDisplay = document.createElement('div');
+      taskDateDisplay.className = 'task-date';
+      taskDateDisplay.textContent = new Date(date).toLocaleString();
+
+      contentDiv.appendChild(taskTitle);
+      contentDiv.appendChild(taskDateDisplay);
+      li.appendChild(contentDiv);
+
+      const actions = document.createElement('div');
+      actions.className = 'task-actions';
+
+      const completeBtn = document.createElement('button');
+      completeBtn.className = 'btn-complete';
+      completeBtn.textContent = 'Complete';
+      completeBtn.onclick = () => taskTitle.classList.toggle('done');
+
+      const editBtn = document.createElement('button');
+      editBtn.className = 'btn-edit';
+      editBtn.textContent = 'Edit';
+      editBtn.onclick = () => editTask(taskTitle, taskDateDisplay);
+
+      const deleteBtn = document.createElement('button');
+      deleteBtn.className = 'btn-delete';
+      deleteBtn.textContent = 'Delete';
+      deleteBtn.onclick = () => {
+        li.remove();
+        if (!taskList.hasChildNodes()) {
+          emptyMsg.style.display = 'block';
+        }
+      };
+
+      actions.appendChild(completeBtn);
+      actions.appendChild(editBtn);
+      actions.appendChild(deleteBtn);
+
+      li.appendChild(actions);
+      taskList.appendChild(li);
+
+      document.getElementById('taskInput').value = '';
+      document.getElementById('taskDate').value = '';
+      document.getElementById('taskPriority').value = 'low';
+    }
+
+    function editTask(titleEl, dateEl) {
+      const currentTitle = titleEl.textContent;
+      const currentDate = new Date(dateEl.textContent);
+
+      const newTitle = prompt("Edit task title:", currentTitle);
+      const newDate = prompt("Edit date (yyyy-mm-dd hh:mm):", currentDate.toISOString().slice(0, 16).replace('T', ' '));
+
+      if (newTitle) titleEl.textContent = newTitle;
+      if (newDate) dateEl.textContent = new Date(newDate).toLocaleString();
+    }
+
+    // Hide empty state if tasks exist on page load (optional)
+    document.addEventListener("DOMContentLoaded", () => {
+      if (document.getElementById('taskList').hasChildNodes()) {
+        document.getElementById('emptyMessage').style.display = 'none';
+      }
+    });
+  </script>
+</body>
+</html>
